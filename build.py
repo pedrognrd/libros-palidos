@@ -23,9 +23,10 @@ ACTUALIZADO = "2026-12-21"
 INSTAGRAM = "https://www.instagram.com/librospalidos/"
 FACEBOOK = "https://www.facebook.com/librospalidos"
 TIENDA = {"es": "https://www.amazon.es/stores/author/B0HW7N8WYZ", "en": "https://www.amazon.com/stores/author/B0HW7N8WYZ"}
-# Datos del titular para el aviso legal y la privacidad. PENDIENTE: decidir qué se publica.
-TITULAR = {"nombre": "[Nombre del titular]", "nif": "[NIF]", "direccion": "[Dirección o apartado de correos]",
-           "email": "[email de contacto]"}
+# Datos del titular para el aviso legal y la privacidad.
+TITULAR = {"nombre": "Pedro González Rodríguez", "nif": "50978215A",
+           "direccion": {"es": "Modlińska 129, 03-186 Varsovia (Polonia)", "en": "Modlińska 129, 03-186 Warsaw, Poland"},
+           "email": "pedro.gnrd@gmail.com"}
 
 ASSETS = ["estilos.css", "app.js", "cookies.js"]
 VERSION = hashlib.md5(b"".join(open(os.path.join(BASE, "assets", f), "rb").read() for f in ASSETS)).hexdigest()[:8]
@@ -135,7 +136,7 @@ LIBROS = [
 LIBRO = {l["clave"]: l for l in LIBROS}
 
 # ---------- Personajes ----------
-# img: (archivo, extensión de respaldo). Los de Bécquer son recortes provisionales de la portada.
+# img: (archivo, extensión de respaldo). Fichas de personajes en PNG con transparencia.
 PERSONAJES = [
     ("fantasmita", "png", {"es": ("Fantasmita", "Un fantasma muy simpático que no da miedo. Es quien cuenta todos los cuentos."),
                            "en": ("Little Ghost", "A very friendly ghost who isn't scary at all. Little Ghost tells every story.")}),
@@ -149,13 +150,13 @@ PERSONAJES = [
                        "en": ("Bunny", "Long ears and round glasses. He loves thinking out loud.")}),
     ("don-gaton", "png", {"es": ("Don Gatón", "El dueño de la fábrica, con su chistera azul. ¿Aprenderá a compartir?"),
                           "en": ("Mr. Fat Cat", "The factory owner, in his blue top hat. Will he learn to share?")}),
-    ("erizo", "jpg", {"es": ("Erizo", "Pierde su bufanda en el monte y tiene un poco de miedo. Y eso está bien."),
+    ("erizo", "png", {"es": ("Erizo", "Pierde su bufanda en el monte y tiene un poco de miedo. Y eso está bien."),
                       "en": ("Hedgehog", "Loses his scarf on the hill and feels a little scared. And that's okay.")}),
-    ("tejon", "jpg", {"es": ("Tejón", "El amigo de Erizo. Nunca sale sin su linterna."),
+    ("tejon", "png", {"es": ("Tejón", "El amigo de Erizo. Nunca sale sin su linterna."),
                       "en": ("Badger", "Hedgehog's friend. He never goes out without his lantern.")}),
-    ("nutria", "jpg", {"es": ("Nutria", "Vuelve al lago cada día para cuidar del agua."),
+    ("nutria", "png", {"es": ("Nutria", "Vuelve al lago cada día para cuidar del agua."),
                        "en": ("Otter", "Goes back to the lake every day to take care of the water.")}),
-    ("buho", "jpg", {"es": ("Búho", "Mira la luna desde su ventana y corre tras una luz blanca."),
+    ("buho", "png", {"es": ("Búho", "Mira la luna desde su ventana y corre tras una luz blanca."),
                      "en": ("Owl", "Watches the moon from his window and chases a white light.")}),
 ]
 EN_LIBRO = {"fantasmita": ["peques", "bu"], "ratoncita": ["peques"], "pato": ["peques"], "osa": ["peques"], "conejo": ["peques"],
@@ -164,7 +165,11 @@ EN_LIBRO = {"fantasmita": ["peques", "bu"], "ratoncita": ["peques"], "pato": ["p
 # ---------- Regalos ----------
 # La más nueva primero. pdf: archivo en assets/regalos/; img: miniatura en assets/img/libros/.
 REGALOS = {
-    "es": [{"titulo": "Fantasmita saluda", "fecha": "21 de diciembre de 2026", "pdf": "lamina-fantasmita.pdf",
+    "es": [{"titulo": "Todos de la mano", "fecha": "21 de diciembre de 2026", "pdf": "lamina-todos-de-la-mano.pdf",
+            "img": "regalo-todos-de-la-mano", "libro": "peques"},
+           {"titulo": "¡Nadie se queda fuera del corro!", "fecha": "21 de diciembre de 2026", "pdf": "lamina-en-corro.pdf",
+            "img": "regalo-en-corro", "libro": "peques"},
+           {"titulo": "Fantasmita saluda", "fecha": "21 de diciembre de 2026", "pdf": "lamina-fantasmita.pdf",
             "img": "interior-peques-1", "libro": "peques"}],
     "en": [{"titulo": "Little Ghost says hi", "fecha": "December 21, 2026", "pdf": "coloring-page-little-ghost.pdf",
             "img": "interior-little-ones-1", "libro": "peques"}],
@@ -463,7 +468,7 @@ def regalos(lang):
     act, resto = lista[0], lista[1:]
     archivo = "".join(f"""<li><a href="{RAIZ}assets/regalos/{r["pdf"]}" download data-evento="download_lamina" data-lamina="{r["pdf"]}">
       {img("libros/" + r["img"], r["titulo"], 900, 900)}<span>{e(r["titulo"])} · {r["fecha"]}</span></a></li>""" for r in resto)
-    archivo_html = f'<h2>{"Láminas anteriores" if es else "Previous pages"}</h2><ul class="archivo">{archivo}</ul>' if resto else \
+    archivo_html = f'<h2>{"Más láminas para descargar" if es else "More pages to download"}</h2><ul class="archivo">{archivo}</ul>' if resto else \
         f'<p class="nota">{"Cada semana añadimos una lámina nueva. Vuelve pronto o síguenos en Instagram para enterarte." if es else "We add a new page every week. Come back soon or follow us on Instagram to find out."}</p>'
     libro = LIBRO[act["libro"]]
     cuerpo = f"""<section class="bloque"><div class="envoltura">
@@ -523,7 +528,7 @@ def contacto(lang):
     <li><strong>{"Librerías y prensa" if es else "Bookshops and press"}</strong> {"Información sobre la colección." if es else "Information about the collection."}</li>
   </ul>
   <p><a class="btn btn-comprar" href="https://ig.me/m/librospalidos" rel="noopener" data-evento="click_email">{"Escríbenos por Instagram" if es else "Message us on Instagram"}</a></p>
-  <p class="nota">{"Pronto tendremos también correo electrónico." if es else "Email is coming soon."}</p>
+  <p class="nota">{"Para temas legales o de privacidad, escribe a" if es else "For legal or privacy matters, write to"} <a href="mailto:{TITULAR["email"]}">{TITULAR["email"]}</a>.</p>
 </div></section>"""
     tit = "Contacto | Libros Pálidos" if es else "Contact | Libros Pálidos"
     desc = ("Escribe a Libros Pálidos: familias, bibliotecas, escuelas infantiles, librerías y prensa." if es
@@ -535,12 +540,12 @@ def legal(lang, clave):
     tt = TITULAR
     if clave == "aviso":
         h1 = "Aviso legal" if es else "Legal notice"
-        txt = f"""<p>{"Esta web es propiedad de" if es else "This website belongs to"} <strong>{tt["nombre"]}</strong>, NIF {tt["nif"]}, {tt["direccion"]}. {"Contacto" if es else "Contact"}: {tt["email"]}.</p>
+        txt = f"""<p>{"Esta web es propiedad de" if es else "This website belongs to"} <strong>{tt["nombre"]}</strong>, NIF {tt["nif"]}, {tt["direccion"][lang]}. {"Contacto" if es else "Contact"}: <a href="mailto:{tt["email"]}">{tt["email"]}</a>.</p>
 <p>{"Libros Pálidos es la marca bajo la que se publican los libros. Los textos, ilustraciones, personajes y el diseño de esta web son de Libros Pálidos, salvo las obras originales de dominio público en las que se basan." if es else "Libros Pálidos is the brand under which the books are published. The texts, illustrations, characters and design of this site belong to Libros Pálidos, except for the public-domain works they are based on."}</p>
-<p>{"Los enlaces a Amazon llevan a tiendas de terceros, con sus propias condiciones." if es else "Links to Amazon lead to third-party stores with their own terms."}</p>"""
+<p>{"Los enlaces a Amazon llevan a la tienda donde se venden los libros, que es de un tercero y tiene sus propias condiciones. No son enlaces de afiliación." if es else "Links to Amazon lead to the store where the books are sold, run by a third party with its own terms. They are not affiliate links."}</p>"""
     elif clave == "privacidad":
         h1 = "Política de privacidad" if es else "Privacy policy"
-        txt = f"""<h2>{"Responsable" if es else "Controller"}</h2><p>{tt["nombre"]}, NIF {tt["nif"]}, {tt["direccion"]}. {tt["email"]}.</p>
+        txt = f"""<h2>{"Responsable" if es else "Controller"}</h2><p>{tt["nombre"]}, NIF {tt["nif"]}, {tt["direccion"][lang]}. <a href="mailto:{tt["email"]}">{tt["email"]}</a>.</p>
 <h2>{"Qué datos tratamos" if es else "What data we process"}</h2>
 <p>{"Esta web no tiene formularios ni pide datos personales. Si aceptas las cookies de analítica, Google Analytics recoge datos de navegación de forma agregada (páginas vistas, dispositivo, país aproximado). Si nos escribes por Instagram o por correo, usamos tu mensaje solo para responderte." if es else "This site has no forms and asks for no personal data. If you accept analytics cookies, Google Analytics collects aggregated browsing data (pages viewed, device, approximate country). If you write to us on Instagram or by email, we use your message only to reply."}</p>
 <h2>{"Base legal y plazos" if es else "Legal basis and retention"}</h2>
@@ -548,7 +553,7 @@ def legal(lang, clave):
 <h2>{"Encargados y transferencias" if es else "Processors and transfers"}</h2>
 <p>{"La web se aloja en GitHub Pages (GitHub Inc.) y la analítica la presta Google Ireland Ltd. Ambos pueden tratar datos fuera del Espacio Económico Europeo con las garantías del Marco de Privacidad de Datos UE-EE. UU." if es else "The site is hosted on GitHub Pages (GitHub Inc.) and analytics is provided by Google Ireland Ltd. Both may process data outside the European Economic Area under the EU-US Data Privacy Framework."}</p>
 <h2>{"Tus derechos" if es else "Your rights"}</h2>
-<p>{"Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a" if es else "You can request access, rectification, erasure, objection, restriction and portability by writing to"} {tt["email"]}. {"También puedes reclamar ante la autoridad de protección de datos." if es else "You can also complain to the data protection authority."}</p>"""
+<p>{"Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a" if es else "You can request access, rectification, erasure, objection, restriction and portability by writing to"} <a href="mailto:{tt["email"]}">{tt["email"]}</a>. {"También puedes reclamar ante la autoridad de protección de datos de tu país o ante la del responsable, la polaca UODO (uodo.gov.pl); en España es la AEPD (aepd.es)." if es else "You can also complain to the data protection authority in your country or to the controller's, Poland's UODO (uodo.gov.pl); in Spain it is the AEPD (aepd.es)."}</p>"""
     else:
         h1 = "Política de cookies" if es else "Cookie policy"
         txt = f"""<p>{"Usamos cookies solo si las aceptas en el aviso. Puedes cambiar tu elección cuando quieras desde «Preferencias de cookies», en el pie de cada página." if es else "We only use cookies if you accept them in the banner. You can change your choice at any time from «Cookie preferences» in the footer."}</p>

@@ -28,16 +28,14 @@ for k, pages in inter.items():
     for i, p in enumerate(pages, 1):
         subprocess.run(["pdftoppm", "-r", "110", "-png", "-f", str(p), "-l", str(p), "-singlefile", pdf, f"/tmp/i-{k}-{i}"], check=True)
         save(Image.open(f"/tmp/i-{k}-{i}.png").convert("RGB"), f"{OUT}/libros/interior-{k}-{i}", 900)
-# Personajes del Manifiesto (fichas V0)
-P = L + "/0.Ilustraciones/1. Fichas de personajes /V0"
-for slug, f in [("fantasmita", "Fantasmita"), ("ratoncita", "Ratoncita"), ("pato", "Pato"), ("osa", "Osa"), ("conejo", "Conejo"), ("don-gaton", "Don Gatón")]:
-    im = Image.open(f"{P}/{f}.png").convert("RGBA")
-    bb = im.getbbox(); im = im.crop(bb) if bb else im
-    save(im, f"{OUT}/personajes/{slug}", 480, png=True)
-# Personajes de Bécquer: recortes provisionales de la portada (zona 0..1 sobre la cara delantera)
-front = Image.open("/tmp/c-bu.png").convert("RGB"); w, h = front.size; front = front.crop((w - h, 0, w, h)); s = front.size[0]
-for slug, box in [("nutria", (.13, .44, .29, .62)), ("buho", (.31, .44, .46, .62)), ("erizo", (.12, .60, .30, .79)), ("tejon", (.30, .61, .47, .79))]:
-    c = front.crop(tuple(int(v * s) for v in box)); save(c, f"{OUT}/personajes/{slug}", 480)
+# Personajes: fichas en PNG con transparencia (los 10), recortadas y centradas en un cuadrado de 480 px
+P = L + "/0.Ilustraciones/1. Fichas de personajes "
+for slug, f in [("fantasmita", "Fantasmita"), ("ratoncita", "Ratoncita"), ("pato", "Pato"), ("osa", "Osa"), ("conejo", "Conejo"),
+                ("don-gaton", "Don Gatón"), ("erizo", "Erizo"), ("tejon", "Tejon"), ("nutria", "Nutria"), ("buho", "Buho")]:
+    im = Image.open(f"{P}/{f}.png").convert("RGBA"); im = im.crop(im.getbbox())
+    s = max(im.size); pad = int(s * 0.04); c = Image.new("RGBA", (s + 2 * pad, s + 2 * pad), (0, 0, 0, 0))
+    c.paste(im, ((c.width - im.width) // 2, (c.height - im.height) // 2))
+    save(c.resize((480, 480), Image.LANCZOS), f"{OUT}/personajes/{slug}", png=True)
 # Logo: letras crema sobre rojo -> PNG con transparencia (crema y rojo)
 lg = Image.open(SRC + "/Branding/Logos/Logo_Libros-Palidos.jpg").convert("RGB"); lg.thumbnail((2000, 2000))
 a = np.asarray(lg).astype(float); red = np.array([217, 85, 59]); crema = np.array([255, 243, 220])
