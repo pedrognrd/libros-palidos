@@ -19,6 +19,7 @@ SITE = f"https://{DOMINIO}/" if DOMINIO else f"https://{USUARIO}.github.io/{REPO
 RAIZ = "/" if DOMINIO else f"/{REPO}/"       # ruta absoluta de la web
 # Google Tag Manager (GA4 se configura dentro de GTM). Vacío = sin GTM ni aviso de cookies.
 GTM_ID = "GTM-5Z9KZ7BQ"
+GSC_TOKEN = "Ptw7OMmU1OMQtzarFhotY63INkeUQmDeStClrcgHAAQ"
 ACTUALIZADO = "2026-12-21"
 INSTAGRAM = "https://www.instagram.com/librospalidos/"
 FACEBOOK = "https://www.facebook.com/librospalidos"
@@ -233,6 +234,9 @@ def aviso_cookies(lang):
   <button type="button" class="btn btn-comprar" data-cookies="aceptar">{t["aceptar"]}</button></div>
 </div>"""
 
+def gsc_meta():
+    return f'\n<meta name="google-site-verification" content="{GSC_TOKEN}">' if GSC_TOKEN else ""
+
 def gtm_head():
     if not GTM_ID: return ""
     # Consent Mode v2: todo denegado por defecto. cookies.js actualiza el consentimiento si la persona acepta.
@@ -250,7 +254,7 @@ def pagina(lang, clave, titulo, descripcion, cuerpo, og_img="og-peques.jpg", jso
 <html lang="{t["html_lang"]}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">{gsc_meta()}
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(descripcion)}">
 <link rel="canonical" href="{absoluta(clave, lang)}">{alternos}
