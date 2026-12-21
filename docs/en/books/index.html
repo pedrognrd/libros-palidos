@@ -16,7 +16,10 @@
 <link rel="apple-touch-icon" href="/libros-palidos/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/libros-palidos/assets/fonts/agbalumo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/libros-palidos/assets/estilos.css?v=8792fef6">
-
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+try{if(localStorage.getItem('lp-cookies')==='si'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5Z9KZ7BQ');</script>
 </head>
 <body class="">
 <a class="saltar" href="#contenido">Skip to content</a>
@@ -60,10 +63,14 @@
         <li><a href="https://www.amazon.com/stores/author/B0HW7N8WYZ" rel="noopener" data-evento="click_amazon" data-libro="tienda" data-idioma="en">Author store on Amazon</a></li>
       </ul></div>
   </div>
-  <div class="envoltura pie-legal"><p>© 2026 Libros Pálidos · <a href="/libros-palidos/en/legal-notice/">Legal notice</a> · <a href="/libros-palidos/en/privacy/">Privacy</a> · <a href="/libros-palidos/en/cookies/">Cookies</a></p></div>
+  <div class="envoltura pie-legal"><p>© 2026 Libros Pálidos · <a href="/libros-palidos/en/legal-notice/">Legal notice</a> · <a href="/libros-palidos/en/privacy/">Privacy</a> · <a href="/libros-palidos/en/cookies/">Cookies</a> · <button type="button" class="enlace" data-cookies="abrir">Cookie preferences</button></p></div>
 </footer>
-
+<div id="aviso-cookies" class="aviso-cookies" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+  <p>We use analytics cookies (Google Analytics) to learn which pages people visit. They only run if you accept. <a href="/libros-palidos/en/cookies/">More information</a></p>
+  <div class="aviso-botones"><button type="button" class="btn btn-secundario" data-cookies="rechazar">Reject</button>
+  <button type="button" class="btn btn-comprar" data-cookies="aceptar">Accept</button></div>
+</div>
 <script src="/libros-palidos/assets/app.js?v=8792fef6" defer></script>
-
+<script src="/libros-palidos/assets/cookies.js?v=8792fef6" defer></script>
 </body>
 </html>
