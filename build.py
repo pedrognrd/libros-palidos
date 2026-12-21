@@ -6,7 +6,7 @@ Escribe los HTML en ./docs, la carpeta que publica GitHub Pages.
 Todo el contenido vive en este archivo: para añadir un libro, añade una entrada a LIBROS
 (y sus imágenes en assets/img/libros/) y vuelve a ejecutar el script.
 """
-import hashlib, html, json, os, shutil
+import hashlib, html, json, os, re, shutil
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(BASE, "docs")
@@ -283,10 +283,30 @@ def pagina(lang, clave, titulo, descripcion, cuerpo, og_img="og-peques.jpg", jso
 </html>
 """
 
+PROPIOS = tuple(x for x in (SITE, f"https://{USUARIO}.github.io/{REPO}/", f"https://{DOMINIO}/" if DOMINIO else "", f"https://www.{DOMINIO}/" if DOMINIO else "") if x)
+
+def _enlace_externo(m):
+    etiqueta = m.group(0)
+    h = re.search(r'\shref="([^"]*)"', etiqueta)
+    if not h or not re.match(r"https?://", h.group(1)) or h.group(1).startswith(PROPIOS):
+        return etiqueta
+    if not re.search(r"\starget=", etiqueta):
+        etiqueta = etiqueta[:-1] + ' target="_blank">'
+    r = re.search(r'\srel="([^"]*)"', etiqueta)
+    if not r:
+        etiqueta = etiqueta[:-1] + ' rel="noopener">'
+    elif "noopener" not in r.group(1).split():
+        etiqueta = etiqueta.replace(r.group(0), f' rel="{(r.group(1) + " noopener").strip()}"', 1)
+    return etiqueta
+
+def externos_pestana_nueva(contenido):
+    """Enlaces salientes (http/https fuera del propio sitio) en pestaña nueva."""
+    return re.sub(r"<a\s[^>]*>", _enlace_externo, contenido)
+
 def escribir(rel, contenido):
     p = os.path.join(SALIDA, rel, "index.html") if not rel.endswith(".html") else os.path.join(SALIDA, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, "w", encoding="utf-8").write(contenido)
+    open(p, "w", encoding="utf-8").write(externos_pestana_nueva(contenido))
 
 def tarjeta_libro(lang, libro, nivel="h3"):
     d, t = libro[lang], T[lang]
